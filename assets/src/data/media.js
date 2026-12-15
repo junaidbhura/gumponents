@@ -52,7 +52,7 @@ registerStore( 'gumponents/media', {
 			if ( isObject( med ) ) {
 				med = med.id;
 			}
-			const media = state.media.find( ( item ) => item.id === med );
+			const media = state.media.find( ( item ) => item && item.id === med );
 			if ( media ) {
 				return media;
 			}
@@ -77,6 +77,9 @@ registerStore( 'gumponents/media', {
 				id = id.id;
 			}
 			const media = yield actions.getMedia( id );
+			if ( ! media ) {
+				return;
+			}
 			return actions.setMedia( media );
 		},
 	},
